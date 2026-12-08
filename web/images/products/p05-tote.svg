@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="秦小建严选 · 胖东来同款购物袋">
+  <title>秦小建严选 · 胖东来同款购物袋</title>
+  <defs>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#20150c" stop-opacity=".85"/>
+      <stop offset="55%" stop-color="#20150c" stop-opacity=".38"/>
+      <stop offset="100%" stop-color="#20150c" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="weave" width="26" height="26" patternUnits="userSpaceOnUse">
+      <path d="M0 7 H26" stroke="#20150c" stroke-opacity=".12" stroke-width="4"/>
+      <path d="M0 19 H26" stroke="#ffffff" stroke-opacity=".22" stroke-width="4"/>
+    </pattern>
+  </defs>
+  <ellipse cx="300" cy="518" rx="168" ry="26" fill="url(#shadow)" opacity=".12"/>
+  <path d="M212 268 C212 176 288 176 288 268" fill="none" stroke="#c6503a" stroke-width="18" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M312 268 C312 176 388 176 388 268" fill="none" stroke="#c6503a" stroke-width="18" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M186 250 L414 250 L448 496 Q448 510 434 510 L166 510 Q152 510 152 496 Z" fill="#ef5f45" stroke="#b94c36" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M186 250 L414 250 L448 496 Q448 510 434 510 L166 510 Q152 510 152 496 Z" fill="url(#weave)" stroke-linecap="round"/>
+  <path d="M186 250 L414 250 L420 290 L180 290 Z" fill="#a0432f" stroke-linecap="round" opacity="0.42"/>
+  <ellipse cx="300" cy="396" rx="66" ry="66" fill="#fff3e6" opacity="0.95"/>
+  <ellipse cx="278" cy="386" rx="6" ry="6" fill="#2a1f16"/>
+  <ellipse cx="322" cy="386" rx="6" ry="6" fill="#2a1f16"/>
+  <ellipse cx="262" cy="406" rx="8" ry="8" fill="#ffb0bf" opacity="0.85"/>
+  <ellipse cx="338" cy="406" rx="8" ry="8" fill="#ffb0bf" opacity="0.85"/>
+  <path d="M288 408 q12 12 24 0" fill="none" stroke="#2a1f16" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="226" cy="336" rx="42" ry="22" fill="#ffffff" opacity="0.28" transform="rotate(-22 226 336)"/>
+</svg>

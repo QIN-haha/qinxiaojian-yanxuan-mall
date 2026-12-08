@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="秦小建严选 · 现烤大列巴">
+  <title>秦小建严选 · 现烤大列巴</title>
+  <defs>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#20150c" stop-opacity=".85"/>
+      <stop offset="55%" stop-color="#20150c" stop-opacity=".38"/>
+      <stop offset="100%" stop-color="#20150c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="300" cy="518" rx="168" ry="26" fill="url(#shadow)" opacity=".12"/>
+  <path d="M148 500 V356 C148 268 232 214 300 214 S452 268 452 356 V500 Z" fill="#c98a4b" stroke="#9d6c3b" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M186 352 C200 288 244 246 300 246 C356 246 400 288 414 352 C380 336 220 336 186 352 Z" fill="#d39f6b" stroke-linecap="round"/>
+  <rect x="180" y="300" width="104" height="22" rx="11" fill="#fff3e6" opacity="0.92" transform="rotate(-16 232 311)"/>
+  <rect x="248" y="300" width="104" height="22" rx="11" fill="#fff3e6" opacity="0.92" transform="rotate(-16 300 311)"/>
+  <rect x="316" y="300" width="104" height="22" rx="11" fill="#fff3e6" opacity="0.92" transform="rotate(-16 368 311)"/>
+  <ellipse cx="368" cy="400" rx="9" ry="5" fill="#f0dcb8" opacity="0.85" transform="rotate(-12 368 400)"/>
+  <ellipse cx="392" cy="428" rx="9" ry="5" fill="#f0dcb8" opacity="0.85" transform="rotate(12 392 428)"/>
+  <ellipse cx="346" cy="434" rx="9" ry="5" fill="#f0dcb8" opacity="0.85" transform="rotate(6 346 434)"/>
+  <ellipse cx="188" cy="470" rx="9" ry="5" fill="#f0dcb8" opacity="0.85" transform="rotate(8 188 470)"/>
+  <path d="M372.0 456 C385.0 441.6 411.0 441.6 424.0 456 C411.0 470.4 385.0 470.4 372.0 456 Z" fill="#c8a05c" stroke-linecap="round" transform="rotate(-24 398 456)"/>
+  <ellipse cx="214" cy="316" rx="44" ry="20" fill="#ffffff" opacity="0.32" transform="rotate(-22 214 316)"/>
+</svg>

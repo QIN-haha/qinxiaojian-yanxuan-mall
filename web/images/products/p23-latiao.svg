@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="秦小建严选 · 卫龙大面筋">
+  <title>秦小建严选 · 卫龙大面筋</title>
+  <defs>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#20150c" stop-opacity=".85"/>
+      <stop offset="55%" stop-color="#20150c" stop-opacity=".38"/>
+      <stop offset="100%" stop-color="#20150c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="300" cy="518" rx="148" ry="26" fill="url(#shadow)" opacity=".12"/>
+  <path d="M184 502 V232 Q184 210 206 210 H394 Q416 210 416 232 V502 Z" fill="#e04a34" stroke="#ae3c2a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="210" y="262" width="180" height="168" rx="18" fill="#fff4dd" opacity="0.95"/>
+  <path d="M222 300 q22 -18 45 0 q22 18 45 0 q22 -18 45 0" fill="none" stroke="#c3331f" stroke-width="15" stroke-linejoin="round" stroke-linecap="round" opacity="0.95"/>
+  <path d="M222 344 q22 -18 45 0 q22 18 45 0 q22 -18 45 0" fill="none" stroke="#c3331f" stroke-width="15" stroke-linejoin="round" stroke-linecap="round" opacity="0.95"/>
+  <path d="M222 388 q22 -18 45 0 q22 18 45 0 q22 -18 45 0" fill="none" stroke="#c3331f" stroke-width="15" stroke-linejoin="round" stroke-linecap="round" opacity="0.95"/>
+  <rect x="176" y="174" width="248" height="46" rx="12" fill="#e66b59" stroke="#ae3c2a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M190 190 H410" fill="none" stroke="#ae3c2a" stroke-width="3" stroke-linejoin="round" stroke-dasharray="12 10" stroke-linecap="round" opacity="0.55"/>
+  <path d="M258 470 C282 448 330 450 352 472 C330 494 282 496 258 470 Z" fill="#ff6a4d" stroke-linecap="round"/>
+  <path d="M258 470 q-14 -4 -20 -16" fill="none" stroke="#3f8f4f" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="276" cy="462" rx="4" ry="6" fill="#fdf3e4" transform="rotate(20 276 462)"/>
+  <ellipse cx="300" cy="456" rx="4" ry="6" fill="#fdf3e4" transform="rotate(20 300 456)"/>
+  <ellipse cx="326" cy="460" rx="4" ry="6" fill="#fdf3e4" transform="rotate(20 326 460)"/>
+  <ellipse cx="348" cy="466" rx="4" ry="6" fill="#fdf3e4" transform="rotate(20 348 466)"/>
+  <ellipse cx="214" cy="264" rx="24" ry="54" fill="#ffffff" opacity="0.3" transform="rotate(-8 214 264)"/>
+</svg>

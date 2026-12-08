@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="秦小建严选 · 卤味拼盘">
+  <title>秦小建严选 · 卤味拼盘</title>
+  <defs>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#20150c" stop-opacity=".85"/>
+      <stop offset="55%" stop-color="#20150c" stop-opacity=".38"/>
+      <stop offset="100%" stop-color="#20150c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="300" cy="520" rx="186" ry="28" fill="url(#shadow)" opacity=".12"/>
+  <ellipse cx="300" cy="436" rx="202" ry="56" fill="#fff3e6" stroke="#e6d3bf" stroke-width="5" stroke-linejoin="round"/>
+  <ellipse cx="300" cy="430" rx="172" ry="42" fill="#f7ebdc"/>
+  <ellipse cx="300" cy="424" rx="150" ry="32" fill="#eccba6" opacity="0.6"/>
+  <path d="M188 404 C244 360 356 360 412 400" fill="none" stroke="#8f4a2c" stroke-width="42" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M188 404 C244 368 356 368 412 404" fill="none" stroke="#a85c36" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="206" y="358" width="88" height="60" rx="14" fill="#a35c33" stroke="#7d3f1f" stroke-width="4" stroke-linejoin="round" transform="rotate(-14 250 388)"/>
+  <rect x="330" y="350" width="82" height="58" rx="14" fill="#b46a3a" stroke="#8a4a26" stroke-width="4" stroke-linejoin="round" transform="rotate(12 371 379)"/>
+  <ellipse cx="300" cy="364" rx="40" ry="40" fill="#f5e6cf" stroke="#d9c3a3" stroke-width="4" stroke-linejoin="round"/>
+  <ellipse cx="320" cy="364" rx="5.5" ry="5.5" fill="#e2cdae"/>
+  <ellipse cx="314.14" cy="378.14" rx="5.5" ry="5.5" fill="#e2cdae"/>
+  <ellipse cx="300" cy="384" rx="5.5" ry="5.5" fill="#e2cdae"/>
+  <ellipse cx="285.86" cy="378.14" rx="5.5" ry="5.5" fill="#e2cdae"/>
+  <ellipse cx="280" cy="364" rx="5.5" ry="5.5" fill="#e2cdae"/>
+  <ellipse cx="285.86" cy="349.86" rx="5.5" ry="5.5" fill="#e2cdae"/>
+  <ellipse cx="300" cy="344" rx="5.5" ry="5.5" fill="#e2cdae"/>
+  <ellipse cx="314.14" cy="349.86" rx="5.5" ry="5.5" fill="#e2cdae"/>
+  <path d="M344 438 q44 -26 74 -2" fill="none" stroke="#7c3f22" stroke-width="24" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="238" cy="428" rx="8" ry="4" fill="#6aa63f" transform="rotate(13 238 428)"/>
+  <ellipse cx="300" cy="444" rx="8" ry="4" fill="#6aa63f" transform="rotate(-15 300 444)"/>
+  <ellipse cx="352" cy="430" rx="8" ry="4" fill="#6aa63f" transform="rotate(7 352 430)"/>
+  <ellipse cx="392" cy="448" rx="8" ry="4" fill="#6aa63f" transform="rotate(-13 392 448)"/>
+  <ellipse cx="214" cy="404" rx="8" ry="4" fill="#6aa63f" transform="rotate(-11 214 404)"/>
+  <ellipse cx="276" cy="400" rx="3" ry="3" fill="#f7e6c8" opacity="0.85"/>
+  <ellipse cx="330" cy="396" rx="3" ry="3" fill="#f7e6c8" opacity="0.85"/>
+  <ellipse cx="388" cy="408" rx="3" ry="3" fill="#f7e6c8" opacity="0.85"/>
+  <ellipse cx="330" cy="376" rx="30" ry="12" fill="#ffffff" opacity="0.35" transform="rotate(-18 330 376)"/>
+</svg>

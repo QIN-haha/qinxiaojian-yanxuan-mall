@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640" role="img" aria-label="商品图片暂缺">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff8f0"/>
+      <stop offset="1" stop-color="#ffe4cf"/>
+    </linearGradient>
+    <linearGradient id="box" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff925b"/>
+      <stop offset="1" stop-color="#e9571c"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="640" rx="72" fill="url(#bg)"/>
+  <circle cx="510" cy="126" r="66" fill="#fff" opacity=".72"/>
+  <circle cx="104" cy="522" r="94" fill="#ffd1b6" opacity=".62"/>
+  <path d="M176 286 320 214l144 72-144 74z" fill="#ffb184"/>
+  <path d="M176 286v136l144 76V360z" fill="url(#box)"/>
+  <path d="m320 360 144-74v136l-144 76z" fill="#d94c17"/>
+  <path d="m248 250 144 74v72l-34 18V342l-144-74z" fill="#fff1e6"/>
+  <path d="M320 214v72" stroke="#fff1e6" stroke-width="9" stroke-linecap="round" opacity=".75"/>
+  <path d="M392 397c31-58 78-70 112-51-10 43-49 79-106 76z" fill="#5b9b67"/>
+  <path d="M398 422c-9-46-38-70-72-70 8 33 35 62 72 70z" fill="#7fb380"/>
+  <text x="320" y="560" text-anchor="middle" fill="#a44b21" font-family="sans-serif" font-size="30" font-weight="700">商品图片暂缺</text>
+</svg>

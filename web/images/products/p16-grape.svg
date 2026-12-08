@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="秦小建严选 · 阳光玫瑰葡萄">
+  <title>秦小建严选 · 阳光玫瑰葡萄</title>
+  <defs>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#20150c" stop-opacity=".85"/>
+      <stop offset="55%" stop-color="#20150c" stop-opacity=".38"/>
+      <stop offset="100%" stop-color="#20150c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="300" cy="518" rx="148" ry="26" fill="url(#shadow)" opacity=".12"/>
+  <path d="M300 132 C300 174 296 202 292 226" fill="none" stroke="#8a6a3f" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M289.0 170 C318.5 129.7 377.5 129.7 407.0 170 C377.5 210.3 318.5 210.3 289.0 170 Z" fill="#6aa63f" stroke-linecap="round" transform="rotate(-18 348 170)"/>
+  <path d="M300 158 L372 178" fill="none" stroke="#4d8a34" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" opacity="0.6"/>
+  <ellipse cx="258" cy="268" rx="48" ry="48" fill="#8ca53e" stroke="#768834" stroke-width="3" stroke-linejoin="round"/>
+  <ellipse cx="242" cy="250" rx="14" ry="10" fill="#ffffff" opacity="0.45" transform="rotate(-26 242 250)"/>
+  <ellipse cx="342" cy="268" rx="48" ry="48" fill="#a7c94a" stroke="#8ca53e" stroke-width="3" stroke-linejoin="round"/>
+  <ellipse cx="326" cy="250" rx="14" ry="10" fill="#ffffff" opacity="0.45" transform="rotate(-26 326 250)"/>
+  <ellipse cx="212" cy="330" rx="48" ry="48" fill="#a7c94a" stroke="#8ca53e" stroke-width="3" stroke-linejoin="round"/>
+  <ellipse cx="196" cy="312" rx="14" ry="10" fill="#ffffff" opacity="0.45" transform="rotate(-26 196 312)"/>
+  <ellipse cx="300" cy="324" rx="48" ry="48" fill="#b7d36b" stroke="#99ad58" stroke-width="3" stroke-linejoin="round"/>
+  <ellipse cx="284" cy="306" rx="14" ry="10" fill="#ffffff" opacity="0.45" transform="rotate(-26 284 306)"/>
+  <ellipse cx="388" cy="330" rx="48" ry="48" fill="#8ca53e" stroke="#768834" stroke-width="3" stroke-linejoin="round"/>
+  <ellipse cx="372" cy="312" rx="14" ry="10" fill="#ffffff" opacity="0.45" transform="rotate(-26 372 312)"/>
+  <ellipse cx="256" cy="392" rx="48" ry="48" fill="#b7d36b" stroke="#99ad58" stroke-width="3" stroke-linejoin="round"/>
+  <ellipse cx="240" cy="374" rx="14" ry="10" fill="#ffffff" opacity="0.45" transform="rotate(-26 240 374)"/>
+  <ellipse cx="344" cy="392" rx="48" ry="48" fill="#a7c94a" stroke="#8ca53e" stroke-width="3" stroke-linejoin="round"/>
+  <ellipse cx="328" cy="374" rx="14" ry="10" fill="#ffffff" opacity="0.45" transform="rotate(-26 328 374)"/>
+  <ellipse cx="300" cy="452" rx="48" ry="48" fill="#8ca53e" stroke="#768834" stroke-width="3" stroke-linejoin="round"/>
+  <ellipse cx="284" cy="434" rx="14" ry="10" fill="#ffffff" opacity="0.45" transform="rotate(-26 284 434)"/>
+  <ellipse cx="236" cy="300" rx="40" ry="22" fill="#ffffff" opacity="0.24" transform="rotate(-30 236 300)"/>
+</svg>

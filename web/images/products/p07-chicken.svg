@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="秦小建严选 · 道口烧鸡礼盒">
+  <title>秦小建严选 · 道口烧鸡礼盒</title>
+  <defs>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#20150c" stop-opacity=".85"/>
+      <stop offset="55%" stop-color="#20150c" stop-opacity=".38"/>
+      <stop offset="100%" stop-color="#20150c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="300" cy="518" rx="164" ry="28" fill="url(#shadow)" opacity=".12"/>
+  <ellipse cx="262" cy="198" rx="38" ry="26" fill="#ffc24b" stroke="#c9983c" stroke-width="4" stroke-linejoin="round" transform="rotate(-18 262 198)"/>
+  <ellipse cx="338" cy="198" rx="38" ry="26" fill="#ffc24b" stroke="#c9983c" stroke-width="4" stroke-linejoin="round" transform="rotate(18 338 198)"/>
+  <ellipse cx="300" cy="200" rx="16" ry="16" fill="#c9983c"/>
+  <rect x="148" y="218" width="304" height="74" rx="20" fill="#b43e28" stroke="#a93b26" stroke-width="6" stroke-linejoin="round"/>
+  <rect x="166" y="284" width="268" height="214" rx="20" fill="#d9482f" stroke="#a93b26" stroke-width="6" stroke-linejoin="round"/>
+  <rect x="282" y="218" width="36" height="280" rx="6" fill="#ffc24b" stroke="#c9983c" stroke-width="4" stroke-linejoin="round"/>
+  <ellipse cx="300" cy="380" rx="74" ry="74" fill="#fff3e6" stroke="#b43e28" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M240 392 q-20 -6 -28 -26 q22 4 34 16" fill="#a9582c" stroke="#8a4620" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="292" cy="392" rx="52" ry="38" fill="#c9743d" stroke="#9c5228" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="316" y="352" width="26" height="26" rx="9" fill="#c9743d" stroke="#9c5228" stroke-width="3" stroke-linejoin="round" transform="rotate(-28 329 365)"/>
+  <ellipse cx="340" cy="354" rx="24" ry="24" fill="#e09055" stroke="#9c5228" stroke-width="3" stroke-linejoin="round"/>
+  <ellipse cx="344" cy="336" rx="9" ry="9" fill="#e0442c"/>
+  <path d="M356 354 L372 348 L358 362 Z" fill="#f0a13a" stroke-linecap="round"/>
+  <ellipse cx="346" cy="350" rx="4.5" ry="4.5" fill="#2a1f16"/>
+  <path d="M264 380 q22 -10 44 2" fill="none" stroke="#a9582c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" opacity="0.8"/>
+  <ellipse cx="216" cy="322" rx="44" ry="16" fill="#ffffff" opacity="0.3" transform="rotate(-10 216 322)"/>
+</svg>

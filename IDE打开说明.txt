@@ -1,0 +1,158 @@
+在 IDE 里打开运行（另一台电脑）
+====================================================
+
+====================================================
+零、工程已经内置 IDEA 配置（2026-11-14 更新）
+====================================================
+项目里已经带了 .idea 目录和 pdl-mall.iml，直接：
+
+    File → Open  →  选中 pdl-mall 文件夹  →  Open as Project
+
+打开后等它索引完，右上角运行配置里应该能看到「Tomcat 9 - pdl (秦小建严选)」，
+点绿色三角就能跑。
+
+换一台电脑打开时，最多可能提示两处，点一下就好：
+  1) JDK：如果提示 No SDK，选 JDK 1.8（IDEA 里通常名字就叫 "1.8"）
+  2) Tomcat：如果运行配置报 "Application server is not configured"，
+     在 Run → Edit Configurations → Server 里选你电脑上的 Tomcat 9 目录
+
+依赖已经改成项目内路径（lib-provided 里有 servlet-api/jsp-api/el-api），
+所以**不用**再手动去指 Tomcat 的 jar，换电脑也不会路径失效。
+
+适用：那台电脑已经装好 JDK 8、Tomcat 9、MySQL 8 和 IntelliJ IDEA（或 Eclipse）。
+本项目是**普通 Java Web 工程**（不是 Maven/Gradle），目录结构就是 Tomcat 的 webapps 结构。
+
+解压 秦小建严选-JavaWeb作业.zip 后，目录长这样：
+
+  pdl-mall\
+  ├── src\                  Java 源码（com/pdl/...）
+  ├── web\                  网站根目录
+  │   ├── WEB-INF\web.xml
+  │   ├── WEB-INF\classes\  编译输出目录（里面已有编译好的 class）
+  │   ├── WEB-INF\lib\      mysql-connector-j-8.0.33.jar、jstl-1.2.jar
+  │   ├── index.jsp ... 前台 5 个页面
+  │   ├── admin\         后台 9 个页面
+  │   ├── profile\ lab\  作业1 页面
+  │   ├── css\ js\ images\
+  └── sql\pdl_mall.sql      建库脚本
+
+
+====================================================
+一、先用 MySQL 建库（只做一次）
+====================================================
+用 Navicat 或命令行导入 sql\pdl_mall.sql，会创建 pdl_mall 库
+（25 件商品、2 个演示订单、2 个管理员账号）。
+
+命令行方式：
+    mysql -u root -p --default-character-set=utf8mb4 < sql\pdl_mall.sql
+
+然后改数据库密码：
+    记事本打开 web\WEB-INF\classes\db.properties
+    把 password=123456 改成那台电脑 MySQL 的 root 密码
+
+
+====================================================
+二、IntelliJ IDEA 打开（Ultimate 商业版，支持 Java Web）
+====================================================
+1. File → Open，选中 **pdl-mall 文件夹**（不要选 web 或 src），Open as Project。
+
+2. 右下角提示 "No SDK" 时点 Configure → 选择 JDK 1.8
+   （若没提示：File → Project Structure → Project → SDK 选 1.8，Language level 选 8）
+
+3. File → Project Structure（Ctrl+Alt+Shift+S），依次设置：
+
+   ▸ Modules → 选中模块 → Sources 标签
+     把 src 文件夹标记为 Sources（蓝色）
+     把 web/WEB-INF/classes 标记为 Excluded（防止把编译结果当源码）
+
+   ▸ Modules → Paths 标签
+     Compiler output 选 **Use module compile output path**，
+     两个路径都改成： web\WEB-INF\classes
+     （这一步很关键，否则编译出来的 class 不会被 Tomcat 加载）
+
+   ▸ Modules → Dependencies 标签
+     点 + → JARs or directories → 选 web\WEB-INF\lib 文件夹，加入依赖
+     （mysql 驱动 + JSTL 都在里面）
+
+   ▸ Facets → 点 + → 选 Web → 选这个模块
+     Web resource directory:   web
+     Deployment descriptor:    web\WEB-INF\web.xml
+
+   ▸ Artifacts → 点 + → Web Application: Exploded → From Modules → 选模块
+     确认 Output layout 里有 WEB-INF\classes 和 WEB-INF\lib
+
+4. Run → Edit Configurations → 点 + → Tomcat Server → Local
+   ▸ Server 标签：Application server 选那台电脑的 Tomcat 9 目录
+   ▸ Deployment 标签：点 + → Artifact → 选刚才的 exploded
+                      Application context 填 **/pdl**
+   ▸ 保存
+
+5. 点绿色三角运行。浏览器会自动打开 http://localhost:8080/pdl/
+
+   也可以直接在 IDEA 里改代码：
+   - 改 JSP / CSS / JS：保存后刷新浏览器即可（热更新）
+   - 改 Java：点 Build → 重新编译，或直接重启 Tomcat
+
+
+====================================================
+三、IntelliJ IDEA 社区版（Community）
+====================================================
+社区版没有 Java EE / Tomcat 集成，不能一键部署。两个办法：
+  a) 装 "Smart Tomcat" 插件（Settings → Plugins 搜 Smart Tomcat），
+     然后 Run → Edit Configurations → + → Smart Tomcat，指定 web 目录和 Tomcat 目录。
+  b) 不用 IDE 跑，直接用项目里的 build.bat / deploy.bat 部署到 Tomcat（见 README）。
+
+
+====================================================
+四、Eclipse 打开（推荐 Dynamic Web Project 方式）
+====================================================
+本项目没有 .project 文件，Eclipse 需要用导入向导：
+
+1. File → New → Dynamic Web Project
+   项目名：pdl-mall
+   Target runtime：选你的 Tomcat 9
+   （没有 runtime 就先 Window → Preferences → Server → Runtime Environments 添加 Tomcat 9）
+
+2. 把 src\com 整个文件夹复制到新项目的 src 下
+
+3. 把 web\ 目录里的**所有内容**复制到项目的 WebContent（或 src/main/webapp）
+
+4. 右键项目 → Properties → Java Build Path → Libraries → Add JARs
+   加入 WebContent\WEB-INF\lib 下的两个 jar
+
+5. 改 WebContent\WEB-INF\classes\db.properties 里的数据库密码
+
+6. 右键项目 → Run As → Run on Server，选 Tomcat 9
+   访问 http://localhost:8080/pdl-mall/
+
+
+====================================================
+五、五个最容易踩的坑
+====================================================
+1. **编译输出目录没改**
+   默认编译到 out\ 或 target\，Tomcat 找不到 class，页面报 500。
+   必须改到 web\WEB-INF\classes。
+
+2. **Tomcat 的 servlet-api.jar 被塞进 WEB-INF\lib**
+   会冲突报错。servlet-api 由 Tomcat 提供，WEB-INF\lib 里只放
+   mysql-connector-j-8.0.33.jar 和 jstl-1.2.jar 这两个。
+
+3. **数据库密码没改**
+   页面报 "Communications link failure" 或 "Access denied"，
+   改 db.properties 里的 password。
+
+4. **上下文路径和端口**
+   访问不是 8080 就换端口；Application context 填 /pdl 时地址是
+   http://localhost:8080/pdl/，填 / 就是 http://localhost:8080/。
+   页面里所有链接都用 ${pageContext.request.contextPath}，两种都支持。
+
+5. **JSTL 报错 "无法解析绝对 uri"**
+   确认 web\WEB-INF\lib\jstl-1.2.jar 存在，并且 IDEA 的 Artifact
+   Output Layout 里 WEB-INF\lib 有这个 jar（漏了就从 Dependencies 里重新加）。
+
+
+====================================================
+六、账号
+====================================================
+后台 http://localhost:8080/pdl/admin/login.jsp
+    admin / 123456        备用：pdl / 888888
