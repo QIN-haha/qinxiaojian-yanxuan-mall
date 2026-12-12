@@ -35,6 +35,7 @@
     request.setAttribute("p", p);                       // 详情 VO，页面用 ${p.xxx} 取
     request.setAttribute("related", related);           // 同类推荐，<c:forEach> 遍历
     request.setAttribute("catNames", Web.CATEGORIES);   // 分类编码 -> 中文名
+    request.setAttribute("photoIdList", ",7,8,9,10,11,12,13,14,15,16,24,");
 %>
 <c:set var="ctx" value="${pageContext.request.contextPath}"/>
 <!doctype html>
@@ -43,6 +44,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title><c:choose><c:when test="${empty p}">商品不见了</c:when><c:otherwise><c:out value="${p.name}"/></c:otherwise></c:choose> · 秦小建严选</title>
+  <link rel="icon" type="image/svg+xml" href="${ctx}/images/favicon.svg">
   <link rel="stylesheet" href="${ctx}/css/main.css">
 </head>
 <body>
@@ -56,7 +58,7 @@
     <a href="${ctx}/index.jsp">首页</a><span>/</span><a href="${ctx}/category.jsp">全部商品</a><span>/</span>商品不见了
   </nav>
   <div class="empty">
-    <div class="empty__ico">🧸</div>
+    <div class="empty__ico">Q</div>
     <h3>这件宝贝不在货架上了</h3>
     <p>
       可能是链接抄错了一位，也可能它已经被谁抱回家了。<br>
@@ -68,6 +70,15 @@
 </c:when>
 <c:otherwise>
   <c:set var="catName" value="${empty catNames[p.category] ? '全部商品' : catNames[p.category]}"/>
+  <c:set var="detailPhotoToken" value=",${p.id},"/>
+  <c:choose>
+    <c:when test="${fn:contains(photoIdList, detailPhotoToken)}">
+      <c:set var="detailImage" value="images/products/photo/${fn:replace(p.image, '.svg', '.webp')}"/>
+    </c:when>
+    <c:otherwise>
+      <c:set var="detailImage" value="images/products/${p.image}"/>
+    </c:otherwise>
+  </c:choose>
   <nav class="crumb">
     <a href="${ctx}/index.jsp">首页</a><span>/</span>
     <a href="${ctx}/category.jsp?cat=${p.category}"><c:out value="${catName}"/></a><span>/</span>
@@ -77,7 +88,8 @@
   <div class="detail">
     <%-- 左侧：大图 --%>
     <div class="detail__media">
-      <img src="${ctx}/images/products/<c:out value='${p.image}'/>" alt="<c:out value='${p.name}'/>">
+      <img src="${ctx}/${detailImage}" data-fallback-src="${ctx}/images/products/<c:out value='${p.image}'/>" alt="<c:out value='${p.name}'/>">
+      <span class="detail__photo-label">实拍选品 · 产地直供</span>
     </div>
 
     <%-- 右侧：信息 --%>
@@ -115,7 +127,7 @@
 
       <%-- 数量步进 + 立即购买 + 加入购物车 --%>
       <div class="buy-row">
-        <form method="get" action="${ctx}/cart.jsp" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+        <form method="get" action="${ctx}/cart.jsp" class="buy-form">
           <input type="hidden" name="action" value="add">
           <input type="hidden" name="id" value="${p.id}">
           <input type="hidden" name="direct" value="1">
@@ -154,23 +166,37 @@
     </div>
     <div class="goods">
       <c:forEach items="${related}" var="r" varStatus="st">
-      <a class="card fade-up d${st.index % 4 + 1}" href="${ctx}/detail.jsp?id=${r.id}">
+      <c:set var="relatedPhotoToken" value=",${r.id},"/>
+      <c:choose>
+        <c:when test="${fn:contains(photoIdList, relatedPhotoToken)}">
+          <c:set var="relatedImage" value="images/products/photo/${fn:replace(r.image, '.svg', '.webp')}"/>
+        </c:when>
+        <c:otherwise>
+          <c:set var="relatedImage" value="images/products/${r.image}"/>
+        </c:otherwise>
+      </c:choose>
+      <article class="card fade-up d${st.index % 4 + 1}">
         <div class="card__media">
+          <a class="card__media-link" href="${ctx}/detail.jsp?id=${r.id}" aria-label="查看 <c:out value='${r.name}'/>">
+            <img src="${ctx}/${relatedImage}" data-fallback-src="${ctx}/images/products/<c:out value='${r.image}'/>" alt="<c:out value='${r.name}'/>" loading="lazy">
+          </a>
           <c:if test="${not empty r.badge}">
             <span class="card__badge${r.badge eq '爆款' or r.badge eq '人气' or r.badge eq '限量' or r.badge eq '限时' ? ' card__badge--hot' : (r.badge eq '新品' ? ' card__badge--new' : '')}"><c:out value="${r.badge}"/></span>
           </c:if>
-          <img src="${ctx}/images/products/<c:out value='${r.image}'/>" alt="<c:out value='${r.name}'/>" loading="lazy">
           <c:if test="${r.stock <= 0}"><div class="card__soldout">已售罄</div></c:if>
+          <button class="card__cart" type="button" data-add-cart="${r.id}" aria-label="将 <c:out value='${r.name}'/> 加入购物车"<c:if test="${r.stock <= 0}"> disabled</c:if>>
+            <span>＋</span> 加购
+          </button>
         </div>
-        <div class="card__body">
+        <a class="card__body" href="${ctx}/detail.jsp?id=${r.id}">
           <div class="card__name"><c:out value="${r.name}"/></div>
           <div class="card__sub"><c:out value="${fn:length(r.subtitle) > 20 ? fn:substring(r.subtitle, 0, 20) : r.subtitle}"/><c:if test="${fn:length(r.subtitle) > 20}">…</c:if></div>
           <div class="card__meta">
             <span class="price"><small>¥</small>${r.price}<c:if test="${not empty r.originPrice and r.originPrice > r.price}"><span class="price--was">¥${r.originPrice}</span></c:if></span>
             <span class="sales">已售 ${r.sales}</span>
           </div>
-        </div>
-      </a>
+        </a>
+      </article>
       </c:forEach>
     </div>
   </div>

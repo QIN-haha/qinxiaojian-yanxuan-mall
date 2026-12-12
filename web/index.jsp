@@ -25,14 +25,14 @@
 
     Map<String, Integer> catCount = productDao.countByCategory();
 
-    // 分类快捷：编码、emoji、一句话
+    // 分类快捷：编码、实景图、一句话
     String[][] catMeta = {
-            {"plush", "🧸", "抱一抱就笑"},
-            {"specialty", "🏮", "河南人的乡愁"},
-            {"fresh", "🍗", "当天现做现卖"},
-            {"home", "🧴", "过日子的东西"},
-            {"beauty", "💄", "对自己好一点"},
-            {"snack", "🥤", "嘴馋时的救兵"}
+            {"plush", "images/editorial/cat-plush.webp", "抱一抱就笑"},
+            {"specialty", "images/editorial/cat-specialty.webp", "河南人的乡愁"},
+            {"fresh", "images/editorial/cat-fresh.webp", "当天现做现卖"},
+            {"home", "images/editorial/cat-home.webp", "过日子的东西"},
+            {"beauty", "images/editorial/cat-beauty.webp", "对自己好一点"},
+            {"snack", "images/editorial/cat-snack.webp", "嘴馋时的救兵"}
     };
 
     request.setAttribute("hots", hots);
@@ -41,6 +41,7 @@
     request.setAttribute("catMeta", catMeta);
     request.setAttribute("catCount", catCount);
     request.setAttribute("catNames", Web.CATEGORIES);
+    request.setAttribute("photoIdList", ",7,8,9,10,11,12,13,14,15,16,24,");
 %>
 <c:set var="ctx" value="${pageContext.request.contextPath}"/>
 <!doctype html>
@@ -50,16 +51,20 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>秦小建严选 · 把胖东来的实在搬到你手机上</title>
   <meta name="description" content="秦小建严选：玩偶周边、河南特产、生鲜熟食、家居日用、美妆个护、零食饮料。不满意就退货，免费修鞋，宠物寄存，下雨借伞。">
+  <link rel="icon" type="image/svg+xml" href="${ctx}/images/favicon.svg">
   <link rel="stylesheet" href="${ctx}/css/main.css">
+  <link rel="stylesheet" href="${ctx}/css/about.css">
 </head>
 <body>
 <jsp:include page="/WEB-INF/jsp/header.jsp"/>
 
-<%-- ============ Hero：三胖吉祥物 + 主标题 + 数据 ============ --%>
+<%-- ============ Hero：实景市集 + 三胖吉祥物 + 主标题 ============ --%>
 <section class="hero">
+  <img class="hero__bg" src="${ctx}/images/editorial/hero-market.webp" alt="严选市集里摆满当季果蔬" fetchpriority="high">
+  <span class="hero__veil" aria-hidden="true"></span>
   <div class="container hero__inner">
-    <div>
-      <span class="hero__kicker">🏮 新乡 · 胖东来式服务 · 开业第 1024 天</span>
+    <div class="hero__copy">
+      <span class="hero__kicker"><b>秦小建严选</b><i></i> 新乡 · 严选日常 · 产地直供</span>
       <h1 class="hero__title">把胖东来的<em>实在</em>，<br>搬到你手机上。</h1>
       <p class="hero__sub">
         我们卖毛绒玩偶、卖胡辣汤料、卖刚出炉的大列巴，也卖「不满意就退货」这几个字的底气。
@@ -78,14 +83,18 @@
     </div>
 
     <div class="hero__art">
-      <span class="hero__ring"></span>
+      <div class="hero__poster">
+        <span>今日实拍</span>
+        <b>新乡 · 严选市集</b>
+        <small>从产地到餐桌，先替你挑一遍</small>
+      </div>
       <div class="hero__mascots">
         <img src="${ctx}/images/mascots/dapang.svg" alt="大胖">
         <img src="${ctx}/images/mascots/xiaopang.svg" alt="小胖">
         <img src="${ctx}/images/mascots/sanpang.svg" alt="三胖">
       </div>
-      <div class="hero__tag hero__tag--a"><i></i>今日现烤 · 大列巴</div>
-      <div class="hero__tag hero__tag--b"><i></i>下雨借伞，押金不要</div>
+      <div class="hero__tag hero__tag--a"><i></i>每日鲜到 · 当季优先</div>
+      <div class="hero__tag hero__tag--b"><i></i>实拍选品 · 不满意就退</div>
     </div>
   </div>
 </section>
@@ -94,23 +103,56 @@
 <div class="container">
   <div class="promises">
     <div class="promise">
-      <div class="promise__ico">🧾</div>
+      <div class="promise__ico">01</div>
       <div><b>不满意就退货</b><span>拆了用了也能退，7 天无理由，一句话的事</span></div>
     </div>
     <div class="promise">
-      <div class="promise__ico">👟</div>
+      <div class="promise__ico">02</div>
       <div><b>免费修鞋</b><span>门店二楼老师傅，在这儿蹲了二十年</span></div>
     </div>
     <div class="promise">
-      <div class="promise__ico">🐕</div>
+      <div class="promise__ico">03</div>
       <div><b>宠物寄存</b><span>逛超市不用慌，有人帮你遛一圈</span></div>
     </div>
     <div class="promise">
-      <div class="promise__ico">☂️</div>
+      <div class="promise__ico">04</div>
       <div><b>下雨借伞</b><span>不押押金，路过还回来就行</span></div>
     </div>
   </div>
 </div>
+
+<%-- ============ 产地直供 / 品质承诺 ============ --%>
+<section class="origin" id="origin">
+  <div class="container origin__inner">
+    <div class="origin__intro">
+      <span class="eyebrow">ORIGIN &amp; QUALITY</span>
+      <h2>产地直供，<br><em>好吃要有来处。</em></h2>
+      <p>
+        我们把选品会搬到田间地头：看水土、看当季、看采收，也看每一批货经不经得起回头客。
+        能写清楚产地的东西，才配上秦小建严选的货架。
+      </p>
+      <div class="origin__pledges">
+        <span><b>看得见</b>产地与批次</span>
+        <span><b>等得到</b>当季好收成</span>
+        <span><b>退得起</b>不满意就退货</span>
+      </div>
+    </div>
+    <div class="origin__gallery">
+      <figure class="origin__card origin__card--wide">
+        <img src="${ctx}/images/editorial/origin-farm.webp" alt="夕阳下的农场与粮仓" loading="lazy">
+        <figcaption><span>01 / 田间</span><b>先看土地，再谈价格</b><small>好收成从来不是临时挑出来的。</small></figcaption>
+      </figure>
+      <figure class="origin__card">
+        <img src="${ctx}/images/editorial/origin-field.webp" alt="刚从田间采收的胡萝卜" loading="lazy">
+        <figcaption><span>02 / 当季</span><b>应季上市，少绕远路</b></figcaption>
+      </figure>
+      <figure class="origin__card">
+        <img src="${ctx}/images/editorial/origin-tea.webp" alt="清晨云雾中的茶园" loading="lazy">
+        <figcaption><span>03 / 山场</span><b>原产地，自有风土</b></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
 
 <%-- ============ 分类快捷 ============ --%>
 <section class="section">
@@ -120,9 +162,10 @@
       <a class="section__more" href="${ctx}/category.jsp">全部商品 →</a>
     </div>
     <div class="cats">
-      <c:forEach items="${catMeta}" var="m">
+      <c:forEach items="${catMeta}" var="m" varStatus="catSt">
       <a class="cat" href="${ctx}/category.jsp?cat=${m[0]}">
-        <div class="cat__emoji">${m[1]}</div>
+        <span class="cat__media"><img src="${ctx}/${m[1]}" alt="" loading="lazy"></span>
+        <span class="cat__no">0${catSt.index + 1}</span>
         <b><c:out value="${empty catNames[m[0]] ? '全部商品' : catNames[m[0]]}"/></b>
         <span>${m[2]} · ${empty catCount[m[0]] ? 0 : catCount[m[0]]} 件</span>
       </a>
@@ -142,7 +185,7 @@
     <c:choose>
     <c:when test="${empty hots}">
       <div class="empty">
-        <div class="empty__ico">🧺</div>
+        <div class="empty__ico">Q</div>
         <h3>货架还在补</h3>
         <p>三胖正在仓库里翻箱倒柜，稍后再来看看。</p>
         <a class="btn btn--primary" href="${ctx}/category.jsp">看看全部商品</a>
@@ -151,23 +194,37 @@
     <c:otherwise>
     <div class="goods">
       <c:forEach items="${hots}" var="p" varStatus="st">
-      <a class="card fade-up d${st.index % 4 + 1}" href="${ctx}/detail.jsp?id=${p.id}">
+      <c:set var="photoIdToken" value=",${p.id},"/>
+      <c:choose>
+        <c:when test="${fn:contains(photoIdList, photoIdToken)}">
+          <c:set var="cardImage" value="images/products/photo/${fn:replace(p.image, '.svg', '.webp')}"/>
+        </c:when>
+        <c:otherwise>
+          <c:set var="cardImage" value="images/products/${p.image}"/>
+        </c:otherwise>
+      </c:choose>
+      <article class="card fade-up d${st.index % 4 + 1}">
         <div class="card__media">
+          <a class="card__media-link" href="${ctx}/detail.jsp?id=${p.id}" aria-label="查看 <c:out value='${p.name}'/>">
+            <img src="${ctx}/${cardImage}" data-fallback-src="${ctx}/images/products/<c:out value='${p.image}'/>" alt="<c:out value='${p.name}'/>" loading="lazy">
+          </a>
           <c:if test="${not empty p.badge}">
             <span class="card__badge${p.badge eq '爆款' or p.badge eq '人气' or p.badge eq '限量' or p.badge eq '限时' ? ' card__badge--hot' : (p.badge eq '新品' ? ' card__badge--new' : '')}"><c:out value="${p.badge}"/></span>
           </c:if>
-          <img src="${ctx}/images/products/<c:out value='${p.image}'/>" alt="<c:out value='${p.name}'/>" loading="lazy">
           <c:if test="${p.stock <= 0}"><div class="card__soldout">已售罄</div></c:if>
+          <button class="card__cart" type="button" data-add-cart="${p.id}" aria-label="将 <c:out value='${p.name}'/> 加入购物车"<c:if test="${p.stock <= 0}"> disabled</c:if>>
+            <span>＋</span> 加购
+          </button>
         </div>
-        <div class="card__body">
+        <a class="card__body" href="${ctx}/detail.jsp?id=${p.id}">
           <div class="card__name"><c:out value="${p.name}"/></div>
           <div class="card__sub"><c:out value="${fn:length(p.subtitle) > 20 ? fn:substring(p.subtitle, 0, 20) : p.subtitle}"/><c:if test="${fn:length(p.subtitle) > 20}">…</c:if></div>
           <div class="card__meta">
             <span class="price"><small>¥</small>${p.price}<c:if test="${not empty p.originPrice and p.originPrice > p.price}"><span class="price--was">¥${p.originPrice}</span></c:if></span>
             <span class="sales">已售 ${p.sales}</span>
           </div>
-        </div>
-      </a>
+        </a>
+      </article>
       </c:forEach>
     </div>
     </c:otherwise>
@@ -242,6 +299,32 @@
           <span class="quote__ava">刘</span>
           <span>刘先生 · 新乡 · 门店常客</span>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%-- ============ 关于站长 ============ --%>
+<section class="home-owner" aria-labelledby="home-owner-title">
+  <div class="container">
+    <div class="home-owner__card">
+      <figure class="home-owner__figure">
+        <img src="${ctx}/images/profile/me.jpg"
+             alt="秦建业的个人照片"
+             loading="lazy"
+             onerror="this.onerror=null;this.src='${ctx}/images/profile/me-placeholder.svg';">
+      </figure>
+      <div class="home-owner__copy">
+        <span class="home-owner__eyebrow">ABOUT THE SITE OWNER · 关于站长</span>
+        <h2 id="home-owner-title">秦建业在计科248班，把课堂知识做成了这家严选店</h2>
+        <p>这个项目记录了我对 JavaWeb、JSP/Servlet、MySQL 和前端页面的学习，也把商品浏览、搜索、购物车与订单流程串成了一次完整练习。</p>
+        <div class="home-owner__facts">
+          <div><span>姓名</span><b>秦建业</b></div>
+          <div><span>班级</span><b>计科248班</b></div>
+          <div><span>学号</span><b>2024010810</b></div>
+          <div><span>学校专业</span><b>新乡工程学院 · 计算机科学与技术</b></div>
+        </div>
+        <a class="home-owner__link" href="${ctx}/about.jsp">查看个人介绍 <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </div>

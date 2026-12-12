@@ -6,14 +6,16 @@
   输出全部交给 EL：导航高亮 ${page}、搜索词 <c:out value="${param.kw}"/>、购物车角标 ${sessionScope.cart.qtyCount}
 --%>
 <c:set var="ctx" value="${pageContext.request.contextPath}"/>
+<link rel="icon" type="image/svg+xml" href="${ctx}/images/favicon.svg">
 <div class="topbar" data-product-placeholder="${ctx}/images/products/product-placeholder.svg">
   <div class="container topbar__inner">
     <div class="topbar__note">
-      <span>☎</span>
+      <span class="topbar__mark">Q</span>
       <span><b>不满意就退货</b>　免费修鞋 · 宠物寄存 · 下雨借伞 · 送货上门</span>
     </div>
     <div class="topbar__links">
-      <a href="${ctx}/profile/index.jsp">关于我们</a>
+      <a href="${ctx}/about.jsp" class="${page eq 'about' ? 'is-on' : ''}">个人介绍</a>
+      <a href="${ctx}/profile/index.jsp">作业主页</a>
       <a href="${ctx}/lab/shapes.jsp">作业演示</a>
       <a href="${ctx}/admin/login.jsp">商家后台</a>
     </div>
@@ -40,10 +42,12 @@
 
     <nav class="nav">
       <a href="${ctx}/index.jsp" class="${page eq 'home' ? 'on' : ''}">首页</a>
+      <a href="${ctx}/index.jsp#origin">产地故事</a>
       <a href="${ctx}/category.jsp?cat=plush" class="${page eq 'plush' ? 'on' : ''}">玩偶周边</a>
       <a href="${ctx}/category.jsp?cat=specialty" class="${page eq 'specialty' ? 'on' : ''}">河南特产</a>
       <a href="${ctx}/category.jsp?cat=fresh" class="${page eq 'fresh' ? 'on' : ''}">生鲜熟食</a>
       <a href="${ctx}/category.jsp" class="${page eq 'all' ? 'on' : ''}">全部商品</a>
+      <a href="${ctx}/about.jsp" class="${page eq 'about' ? 'on' : ''}">个人介绍</a>
     </nav>
 
     <div class="hd__search">

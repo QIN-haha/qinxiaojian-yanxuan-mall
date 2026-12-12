@@ -91,6 +91,12 @@
   /* ---------- 商品图片加载失败时统一显示占位图 ---------- */
   function fallbackProductImage(img) {
     if (!img || img.getAttribute('data-image-fallback') === '1') return;
+    var fallbackSrc = img.getAttribute('data-fallback-src');
+    if (fallbackSrc && img.getAttribute('data-image-fallback') !== 'legacy') {
+      img.setAttribute('data-image-fallback', 'legacy');
+      img.src = fallbackSrc;
+      return;
+    }
     var host = document.querySelector('[data-product-placeholder]');
     if (!host) return;
     img.setAttribute('data-image-fallback', '1');

@@ -305,6 +305,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>购物车 · 秦小建严选</title>
+  <link rel="icon" type="image/svg+xml" href="${ctx}/images/favicon.svg">
   <link rel="stylesheet" href="${ctx}/css/main.css">
 </head>
 <body>

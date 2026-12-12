@@ -7,6 +7,7 @@
     <div class="ft__grid">
       <div>
         <div class="ft__brand">秦小建严选</div>
+        <span class="ft__seal">真材实料 · 看得见</span>
         <p>以「胖东来」的服务精神做电商：<br>
           不满意就退货 · 免费修鞋 · 宠物寄存<br>
           下雨借伞 · 送货上门 · 员工委屈奖</p>
@@ -21,7 +22,8 @@
       </div>
       <div>
         <h4>关于我们</h4>
-        <a href="${ctx}/profile/index.jsp">个人主页</a>
+        <a href="${ctx}/about.jsp">个人介绍</a>
+        <a href="${ctx}/profile/index.jsp">作业主页</a>
         <a href="${ctx}/lab/shapes.jsp">图形打印作业</a>
         <a href="${ctx}/admin/login.jsp">商家后台</a>
       </div>
